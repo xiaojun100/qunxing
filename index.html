@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>拾色 · 中国传统色彩科普答题</title>
+<style>
+  :root{
+    --ink:#14110F;        /* 墨 底色 */
+    --ink-2:#1F1B17;      /* 略浅墨 */
+    --paper:#ECE3D0;      /* 宣纸 */
+    --paper-soft:#D9CCB0; /* 旧纸 */
+    --text:#EBE3D2;       /* 浅文字 */
+    --muted:#9A9080;      /* 弱文字 */
+    --zhu:#FF461F;        /* 朱砂 */
+    --yan:#9D2933;        /* 胭脂 */
+    --xiang:#F0C239;      /* 缃色 */
+    --zhu-q:#789262;      /* 竹青 */
+    --tian:#5CB3CC;       /* 天青 */
+    --qun:#4C8DAE;        /* 群青 */
+    --yue:#D6ECF0;        /* 月白 */
+    --dai:#4A4266;        /* 黛 */
+    --gold:#C9A24B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+    background:#0a0908;color:var(--text);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;overflow:hidden;
+  }
+  /* 手机外框 */
+  #phone{
+    position:relative;width:100%;max-width:412px;height:100vh;max-height:892px;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #25201b 0%, var(--ink) 55%, #0e0c0a 100%);
+    overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  @media(min-width:430px){#phone{border-radius:34px;height:88vh}}
+
+  .page{
+    position:absolute;inset:0;padding:46px 26px 30px;
+    display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;transform:translateY(18px);
+    transition:opacity .55s ease, transform .55s ease, visibility .55s;
+    overflow-y:auto;
+  }
+  .page.active{opacity:1;visibility:visible;transform:none}
+  @media(prefers-reduced-motion:reduce){.page{transition:opacity .2s}}
+
+  .eyebrow{font-family:"Kaiti SC","STKaiti",serif;letter-spacing:.5em;
+    color:var(--gold);font-size:13px;margin-bottom:10px}
+  h1.brand{font-family:"Kaiti SC","STKaiti",serif;font-weight:700}
+  .seal{display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border:1.5px solid var(--zhu);color:var(--zhu);
+    font-family:"Kaiti SC","STKaiti",serif;border-radius:6px;font-size:18px}
+
+  /* 通用按钮 */
+  .btn{appearance:none;border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,var(--zhu),var(--yan));color:#fff;
+    padding:15px 0;border-radius:40px;font-size:17px;letter-spacing:.3em;
+    box-shadow:0 10px 24px rgba(255,70,31,.28);transition:transform .15s,filter .15s}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;border:1px solid var(--muted);color:var(--text);
+    box-shadow:none;letter-spacing:.2em}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* ============ 封面 ============ */
+  #cover{align-items:center;justify-content:center;text-align:center}
+  #cover .dots{display:flex;gap:9px;margin-bottom:34px}
+  #cover .dots span{width:16px;height:16px;border-radius:50%;
+    animation:rise 2.4s ease-in-out infinite}
+  @keyframes rise{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-14px);opacity:1}}
+  #cover h1.brand{font-size:88px;line-height:1;letter-spacing:.12em;
+    background:linear-gradient(180deg,#fff,var(--paper-soft));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  #cover .sub{font-family:"Kaiti SC","STKaiti",serif;color:var(--muted);
+    font-size:17px;letter-spacing:.45em;margin:18px 0 8px}
+  #cover .line{width:46px;height:1px;background:var(--gold);margin:20px auto 40px}
+  #cover .poem{color:var(--muted);font-size:14px;line-height:2;margin-bottom:46px}
+  #cover .btn{width:210px}
+
+  /* ============ 引言 ============ */
+  .ttl{font-family:"Kaiti SC","STKaiti",serif;font-size:30px;
+    letter-spacing:.18em;margin-bottom:6px}
+  .ttl .en{display:block;font-family:serif;font-size:11px;letter-spacing:.4em;
+    color:var(--muted);margin-top:8px}
+  .rule{width:34px;height:3px;background:var(--zhu);margin:16px 0 26px}
+  .lead{font-size:16px;line-height:2.05;color:#d9d1c0;text-align:justify}
+  .lead b{color:var(--xiang);font-weight:400}
+  .ribbon{display:flex;height:14px;border-radius:7px;overflow:hidden;
+    margin:34px 0;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .ribbon i{flex:1}
+  .foot{margin-top:auto;display:flex;gap:12px}
+  .foot .btn{flex:1}
+
+  /* ============ 色卡画廊 ============ */
+  #gallery{padding-top:38px}
+  .g-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .g-head .ttl{font-size:24px;margin:0}
+  .g-count{color:var(--muted);font-size:13px;letter-spacing:.2em}
+  .card{position:relative;border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column}
+  .card .swatch{height:248px;display:flex;align-items:flex-end;padding:20px}
+  .card .swatch .hex{font-family:ui-monospace,monospace;font-size:13px;
+    letter-spacing:.15em;padding:5px 12px;border-radius:20px;
+    background:rgba(20,17,15,.32);backdrop-filter:blur(4px);color:#fff}
+  .card .info{background:var(--ink-2);padding:20px 20px 22px}
+  .card .info .nm{font-family:"Kaiti SC","STKaiti",serif;font-size:34px;
+    letter-spacing:.1em;display:flex;align-items:baseline;gap:12px}
+  .card .info .py{font-size:12px;letter-spacing:.3em;color:var(--muted)}
+  .card .info .desc{font-size:14px;line-height:1.95;color:#cfc7b6;margin-top:12px;text-align:justify}
+  .g-nav{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:18px}
+  .g-nav .arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--muted);
+    background:transparent;color:var(--text);font-size:20px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .g-nav .arrow:active{background:rgba(255,255,255,.06)}
+  .g-track{flex:1;display:flex;gap:6px}
+  .g-track i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.18)}
+  .g-track i.on{background:var(--gold)}
+  .g-skip{margin-top:14px;text-align:center}
+  .g-skip button{background:none;border:none;color:var(--muted);font-family:inherit;
+    font-size:13px;letter-spacing:.3em;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+
+  /* ============ 答题引导 ============ */
+  #quizIntro{align-items:center;justify-content:center;text-align:center}
+  #quizIntro .seal{width:64px;height:64px;font-size:30px;margin-bottom:26px}
+  #quizIntro h2{font-family:"Kaiti SC","STKaiti",serif;font-size:34px;letter-spacing:.2em;margin-bottom:18px}
+  #quizIntro p{color:var(--muted);font-size:15px;line-height:2;margin-bottom:40px}
+  #quizIntro .btn{width:220px}
+
+  /* ============ 答题 ============ */
+  #quiz{padding-top:40px}
+  .q-bar{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .q-bar .idx{font-family:"Kaiti SC","STKaiti",serif;font-size:14px;color:var(--gold);letter-spacing:.2em;white-space:nowrap}
+  .q-bar .prog{flex:1;height:4px;background:rgba(255,255,255,.14);border-radius:4px;overflow:hidden}
+  .q-bar .prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+  .q-text{font-size:21px;line-height:1.75;margin:26px 0 8px;letter-spacing:.02em}
+  .q-swatch{height:96px;border-radius:14px;margin:18px 0 6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .opts{display:flex;flex-direction:column;gap:13px;margin-top:18px}
+  .opt{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;
+    background:var(--ink-2);border:1px solid rgba(255,255,255,.07);color:var(--text);
+    padding:16px 18px;border-radius:14px;font-family:inherit;font-size:16px;
+    transition:border-color .2s,background .2s}
+  .opt .mk{width:26px;height:26px;border-radius:50%;border:1px solid var(--muted);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+  .opt:hover{border-color:var(--muted)}
+  .opt.correct{border-color:var(--zhu-q);background:rgba(120,146,98,.14)}
+  .opt.correct .mk{background:var(--zhu-q);border-color:var(--zhu-q);color:#fff}
+  .opt.wrong{border-color:var(--yan);background:rgba(157,41,51,.14)}
+  .opt.wrong .mk{background:var(--yan);border-color:var(--yan);color:#fff}
+  .opt:disabled{cursor:default}
+  .feedback{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--ink-2);
+    border-left:3px solid var(--gold);font-size:14px;line-height:1.9;color:#cfc7b6;
+    opacity:0;transform:translateY(8px);transition:.35s}
+  .feedback.show{opacity:1;transform:none}
+  .feedback b{color:var(--xiang);font-weight:400}
+  #qNext{margin-top:auto}
+  #qNext .btn{width:100%}
+
+  /* 侧边拾色条 */
+  .collect{position:absolute;top:46px;right:18px;display:flex;flex-direction:column;gap:6px;z-index:5}
+  .collect i{width:12px;height:12px;border-radius:3px;background:rgba(255,255,255,.1);
+    transition:transform .4s,background .4s}
+  .collect i.got{transform:scale(1.25)}
+
+  /* ============ 结果 ============ */
+  #result{align-items:center;text-align:center;padding-top:48px}
+  #result .eyebrow{margin-bottom:18px}
+  #result .rank{font-family:"Kaiti SC","STKaiti",serif;font-size:52px;letter-spacing:.14em;
+    background:linear-gradient(180deg,var(--xiang),var(--zhu));
+    -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+  #result .score{color:var(--muted);font-size:15px;letter-spacing:.2em;margin-bottom:26px}
+  #result .score b{color:var(--text);font-size:22px;font-family:ui-monospace,monospace}
+  #result .palette-ttl{font-size:13px;letter-spacing:.4em;color:var(--muted);margin:8px 0 14px}
+  #result .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-bottom:28px}
+  #result .palette div{aspect-ratio:1;border-radius:12px;position:relative;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  #result .palette div span{position:absolute;left:0;right:0;bottom:7px;font-family:"Kaiti SC","STKaiti",serif;
+    font-size:13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  #result .palette div.empty{background:rgba(255,255,255,.06)}
+  #result .foot{width:100%}
+
+  /* ============ 结尾 ============ */
+  #end{align-items:center;justify-content:center;text-align:center}
+  #end .seal{margin-bottom:30px}
+  #end h2{font-family:"Kaiti SC","STKaiti",serif;font-size:30px;letter-spacing:.2em;margin-bottom:16px}
+  #end p{color:var(--muted);font-size:14px;line-height:2;margin-bottom:36px}
+  #end .qr{width:108px;height:108px;border-radius:10px;background:var(--paper);
+    margin:0 auto 12px;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:12px}
+  #end .qr i{background:var(--ink);border-radius:1px}
+  #end .qr i.b{background:transparent}
+  #end .cap{color:var(--muted);font-size:12px;letter-spacing:.2em;margin-bottom:34px}
+  #end .btn{width:200px}
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <!-- 1 封面 -->
+  <section class="page" id="cover">
+    <div class="dots">
+      <span style="background:var(--zhu)"></span>
+      <span style="background:var(--xiang);animation-delay:.3s"></span>
+      <span style="background:var(--tian);animation-delay:.6s"></span>
+      <span style="background:var(--qun);animation-delay:.9s"></span>
+      <span style="background:var(--yan);animation-delay:1.2s"></span>
+    </div>
+    <div class="eyebrow">中 国 传 统 色</div>
+    <h1 class="brand">拾色</h1>
+    <div class="sub">SHÍ&nbsp;&nbsp;SÈ</div>
+    <div class="line"></div>
+    <p class="poem">青、赤、黄、白、黑<br>古人以五色观天地<br>一色一名，皆有出处</p>
+    <button class="btn" onclick="go('intro')">开 始 拾 色</button>
+  </section>
+
+  <!-- 2 引言 -->
+  <section class="page" id="intro">
+    <div class="ttl">何为传统色<span class="en">A PALETTE OF CHINA</span></div>
+    <div class="rule"></div>
+    <p class="lead">
+      中国传统色，是古人从自然与生活中提取、并以诗意命名的颜色体系。
+      一抹<b>天青</b>来自雨后的天空，一点<b>胭脂</b>取自花瓣的汁液，
+      <b>黛</b>是女子描眉的青黑，<b>缃色</b>是新桑初染的浅黄。
+      它们不只是色值，更承载着器物、草木与心境。
+    </p>
+    <div class="ribbon">
+      <i style="background:var(--zhu)"></i>
+      <i style="background:var(--yan)"></i>
+      <i style="background:var(--xiang)"></i>
+      <i style="background:var(--zhu-q)"></i>
+      <i style="background:var(--tian)"></i>
+      <i style="background:var(--qun)"></i>
+      <i style="background:var(--yue)"></i>
+      <i style="background:var(--dai)"></i>
+    </div>
+    <p class="lead" style="font-size:15px;color:var(--muted)">
+      接下来，先认识八种传统色的来历，再以一场小测，看看你的"识色力"。
+    </p>
+    <div class="foot">
+      <button class="btn ghost" onclick="go('cover')">返 回</button>
+      <button class="btn" onclick="go('gallery')">认 识 颜 色</button>
+    </div>
+  </section>
+
+  <!-- 3 色卡画廊 -->
+  <section class="page" id="gallery">
+    <div class="g-head">
+      <div class="ttl" style="font-size:24px">色谱</div>
+      <div class="g-count"><span id="gIdx">1</span> / 8</div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div class="swatch" id="gSwatch"><span class="hex" id="gHex">#FF461F</span></div>
+      <div class="info">
+        <div class="nm"><span id="gName">朱砂</span><span class="py" id="gPy">zhū shā</span></div>
+        <div class="desc" id="gDesc"></div>
+      </div>
+    </div>
+    <div class="g-nav">
+      <button class="arrow" id="gPrev" onclick="gMove(-1)" aria-label="上一种">‹</button>
+      <div class="g-track" id="gDots" style="margin:0"></div>
+      <button class="arrow" id="gNext" onclick="gMove(1)" aria-label="下一种">›</button>
+    </div>
+    <div class="g-skip"><button onclick="go('quizIntro')">跳过，直接答题</button></div>
+  </section>
+
+  <!-- 4 答题引导 -->
+  <section class="page" id="quizIntro">
+    <div class="seal">考</div>
+    <h2>识色一试</h2>
+    <p>共 7 题，皆出自方才八色<br>答对一题，便拾得一色<br>看看你能集齐几种</p>
+    <button class="btn" onclick="startQuiz()">开 始 答 题</button>
+  </section>
+
+  <!-- 5 答题 -->
+  <section class="page" id="quiz">
+    <div class="collect" id="collect"></div>
+    <div class="q-bar">
+      <div class="idx">第 <span id="qIdx">1</span> / 7 题</div>
+      <div class="prog"><i id="qProg"></i></div>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="q-swatch" id="qSwatch" style="display:none"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="feedback" id="qFeed"></div>
+    <div id="qNext"><button class="btn" id="qNextBtn" onclick="nextQ()" style="display:none">下 一 题</button></div>
+  </section>
+
+  <!-- 6 结果 -->
+  <section class="page" id="result">
+    <div class="eyebrow">你 的 称 号</div>
+    <div class="rank" id="rRank">丹青妙手</div>
+    <div class="score">答对 <b id="rScore">5</b> / 7 题</div>
+    <div class="palette-ttl">— 拾得之色 —</div>
+    <div class="palette" id="rPalette"></div>
+    <div class="foot">
+      <button class="btn ghost" onclick="restart()">重 新 答 题</button>
+      <button class="btn" onclick="go('end')">继 续</button>
+    </div>
+  </section>
+
+  <!-- 7 结尾 -->
+  <section class="page" id="end">
+    <div class="seal">终</div>
+    <h2>色不孤行</h2>
+    <p>愿你往后看天、看花、看器物时<br>都能唤出它们的名字</p>
+    <div class="qr" id="qr"></div>
+    <div class="cap">扫码再玩一次 · 分享给朋友</div>
+    <button class="btn" onclick="go('cover')">回 到 首 页</button>
+  </section>
+
+</div>
+
+<script>
+/* ---------- 颜色数据 ---------- */
+const COLORS = [
+  {key:'zhu', n:'朱砂', py:'zhū shā', hex:'#FF461F', desc:'由朱砂矿（硫化汞）研磨而成的赤色，色泽浓烈而沉稳，自古用于印泥、漆器与丹青。'},
+  {key:'yan', n:'胭脂', py:'yān zhī', hex:'#9D2933', desc:'取自红蓝花等花瓣的浓红，是古代女子点唇、晕颊的妆色，故又称"燕脂"。'},
+  {key:'xiang', n:'缃色', py:'xiāng sè', hex:'#F0C239', desc:'浅而明亮的黄色，如新桑嫩芽初染，古时多用于丝帛与书衣，"缃帙"即指浅黄书套。'},
+  {key:'zhuq', n:'竹青', py:'zhú qīng', hex:'#789262', desc:'竹皮般的青绿色，沉静含蓄，常见于瓷器与文人器物，透着山林气息。'},
+  {key:'tian', n:'天青', py:'tiān qīng', hex:'#5CB3CC', desc:'"雨过天青云破处"的颜色，因汝窑天青釉而闻名，是雨后初晴时的澄澈天色。'},
+  {key:'qun', n:'群青', py:'qún qīng', hex:'#4C8DAE', desc:'由青金石研磨提炼的深蓝，色彩稳重珍贵，多见于壁画与重彩的天空、衣袍。'},
+  {key:'yue', n:'月白', py:'yuè bái', hex:'#D6ECF0', desc:'极浅的蓝白色，似月下清辉，素净清雅，常用于素衣与瓷釉，给人清凉之感。'},
+  {key:'dai', n:'黛', py:'dài', hex:'#4A4266', desc:'青黑而泛紫的深色，古代女子以之画眉，"黛眉"即由此而来，亦形容远山之色。'},
+];
+const HEXMAP = Object.fromEntries(COLORS.map(c=>[c.key,c.hex]));
+const NAMEMAP = Object.fromEntries(COLORS.map(c=>[c.key,c.n]));
+
+/* ---------- 题库（reward=答对拾得的色 key） ---------- */
+const QUIZ = [
+  {q:'"雨过天青云破处"形容的，是下面哪一种传统色？', opts:['天青','月白','群青','黛'], a:0, reward:'tian',
+   fb:'答案是<b>天青</b>。它因汝窑天青釉得名，正是雨后初晴的澄澈天色。'},
+  {q:'古代女子用来描眉的青黑色颜料，对应的传统色是？', opts:['胭脂','黛','朱砂','竹青'], a:1, reward:'dai',
+   fb:'答案是<b>黛</b>。"黛眉"一词便出自此色，也常用来形容远山。'},
+  {q:'下面哪种颜色由朱砂矿石研磨而来，常用于印泥与漆器？', opts:['缃色','胭脂','朱砂','群青'], a:2, reward:'zhu',
+   fb:'答案是<b>朱砂</b>，主要成分是硫化汞，色赤而沉稳。'},
+  {q:'"缃"在古代多指哪一类颜色？', opts:['浅黄','浅绿','浅蓝','浅红'], a:0, reward:'xiang',
+   fb:'答案是<b>浅黄</b>。缃色如新桑初染，"缃帙"即浅黄色的书套。'},
+  {q:'群青这种深蓝颜料，传统上主要由哪种矿石提炼？', opts:['青金石','孔雀石','赭石','滑石'], a:0, reward:'qun',
+   fb:'答案是<b>青金石</b>。研磨提炼后得到稳重珍贵的群青蓝。'},
+  {q:'胭脂色在古代最常被用作什么？', opts:['书写墨色','妆容点唇晕颊','建筑外漆','瓷器底釉'], a:1, reward:'yan',
+   fb:'答案是<b>妆容</b>。胭脂取自花瓣汁液，是点唇晕颊的经典妆色。'},
+  {q:'看色识名：下面这块颜色，属于哪一种传统色？', swatch:'#D6ECF0', opts:['月白','缃色','竹青','群青'], a:0, reward:'yue',
+   fb:'答案是<b>月白</b>，极浅的蓝白色，似月下清辉，素净清雅。'},
+];
+
+/* ---------- 页面切换 ---------- */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(id);
+  el.classList.add('active'); el.scrollTop=0;
+}
+
+/* ---------- 画廊 ---------- */
+let gi=0;
+function renderGallery(){
+  const c=COLORS[gi];
+  document.getElementById('gSwatch').style.background=c.hex;
+  document.getElementById('gSwatch').style.color = (c.key==='yue')?'#3a3a3a':'#fff';
+  document.getElementById('gHex').textContent=c.hex;
+  document.getElementById('gHex').style.color=(c.key==='yue')?'#3a3a3a':'#fff';
+  document.getElementById('gName').textContent=c.n;
+  document.getElementById('gPy').textContent=c.py;
+  document.getElementById('gDesc').textContent=c.desc;
+  document.getElementById('gIdx').textContent=gi+1;
+  // dots
+  const dots=document.getElementById('gDots');
+  dots.innerHTML='';
+  COLORS.forEach((_,i)=>{const s=document.createElement('i'); if(i===gi)s.className='on'; dots.appendChild(s);});
+  document.getElementById('gPrev').style.opacity = gi===0?'.3':'1';
+}
+function gMove(d){
+  gi=Math.min(COLORS.length-1,Math.max(0,gi+d));
+  if(gi===COLORS.length-1 && d>0){ renderGallery(); setTimeout(()=>go('quizIntro'),650); return;}
+  renderGallery();
+}
+
+/* ---------- 答题 ---------- */
+let qi=0, score=0, got=[];
+function buildCollect(){
+  const box=document.getElementById('collect'); box.innerHTML='';
+  QUIZ.forEach((q,i)=>{const s=document.createElement('i'); s.dataset.k=q.reward; box.appendChild(s);});
+}
+function startQuiz(){ qi=0;score=0;got=[]; buildCollect(); renderQ(); go('quiz'); }
+function renderQ(){
+  const item=QUIZ[qi];
+  document.getElementById('qIdx').textContent=qi+1;
+  document.getElementById('qProg').style.width=((qi)/QUIZ.length*100)+'%';
+  document.getElementById('qText').textContent=item.q;
+  const sw=document.getElementById('qSwatch');
+  if(item.swatch){sw.style.display='block';sw.style.background=item.swatch;} else sw.style.display='none';
+  const box=document.getElementById('qOpts'); box.innerHTML='';
+  const marks=['甲','乙','丙','丁'];
+  item.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="mk">'+marks[i]+'</span><span>'+o+'</span>';
+    b.onclick=()=>answer(i,b); box.appendChild(b);
+  });
+  const fb=document.getElementById('qFeed'); fb.className='feedback'; fb.innerHTML='';
+  document.getElementById('qNextBtn').style.display='none';
+  document.getElementById('qNextBtn').textContent = (qi===QUIZ.length-1)?'查 看 结 果':'下 一 题';
+}
+function answer(i,btn){
+  const item=QUIZ[qi];
+  document.querySelectorAll('#qOpts .opt').forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===item.a) b.classList.add('correct');
+    if(idx===i && i!==item.a) b.classList.add('wrong');
+  });
+  if(i===item.a){
+    score++; got.push(item.reward);
+    const dot=document.querySelector('.collect i[data-k="'+item.reward+'"]');
+    if(dot){dot.style.background=HEXMAP[item.reward];dot.classList.add('got');}
+  }
+  const fb=document.getElementById('qFeed'); fb.innerHTML=item.fb; fb.classList.add('show');
+  document.getElementById('qProg').style.width=((qi+1)/QUIZ.length*100)+'%';
+  document.getElementById('qNextBtn').style.display='block';
+}
+function nextQ(){
+  if(qi<QUIZ.length-1){qi++;renderQ();}
+  else showResult();
+}
+function showResult(){
+  const ranks=[{m:7,t:'识色大师'},{m:5,t:'丹青妙手'},{m:3,t:'知色学徒'},{m:0,t:'初识色彩'}];
+  const r=ranks.find(x=>score>=x.m);
+  document.getElementById('rRank').textContent=r.t;
+  document.getElementById('rScore').textContent=score;
+  const pal=document.getElementById('rPalette'); pal.innerHTML='';
+  for(let i=0;i<8;i++){
+    const d=document.createElement('div');
+    if(got[i]){d.style.background=HEXMAP[got[i]]; const s=document.createElement('span');s.textContent=NAMEMAP[got[i]];if(got[i]==='yue'){s.style.color='#3a3a3a';s.style.textShadow='none';}d.appendChild(s);}
+    else d.className='empty';
+    pal.appendChild(d);
+  }
+  go('result');
+}
+function restart(){ go('quizIntro'); }
+
+/* ---------- 二维码装饰（伪图案，仅作版式占位） ---------- */
+function buildQR(){
+  const qr=document.getElementById('qr'); qr.innerHTML='';
+  const seed=[1,0,1,1,0,1,1, 0,1,1,0,1,0,0, 1,1,0,1,1,0,1, 1,0,1,0,0,1,1, 0,1,1,0,1,1,0, 1,0,0,1,1,0,1, 1,1,0,1,0,1,1];
+  seed.forEach(v=>{const i=document.createElement('i'); if(!v)i.className='b'; qr.appendChild(i);});
+}
+
+/* ---------- 初始化 / 支持直接定位（截图用） ---------- */
+renderGallery(); buildQR();
+const hash=(location.hash||'#cover').slice(1);
+const valid=['cover','intro','gallery','quizIntro','quiz','result','end'];
+if(hash==='quiz'){ buildCollect(); qi=0;score=0;got=[]; renderQ(); go('quiz'); }
+else if(hash==='result'){ score=5; got=['tian','dai','zhu','xiang','qun']; showResult(); }
+else if(valid.includes(hash)){ go(hash); }
+else go('cover');
+
+// 键盘左右切换画廊
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('gallery').classList.contains('active')){
+    if(e.key==='ArrowRight')gMove(1); if(e.key==='ArrowLeft')gMove(-1);
+  }
+});
+</script>
+</body>
+</html>
